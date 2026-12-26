@@ -1,0 +1,3 @@
+.categories{white-space:nowrap;width:100%}
+.categories .pill{display:inline-block;padding:16rpx 30rpx;background:white;color:#636b81}
+.categories .active{background:#6152ec;color:white}

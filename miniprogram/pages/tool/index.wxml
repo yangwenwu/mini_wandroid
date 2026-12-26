@@ -1,0 +1,13 @@
+<view class="wrap">
+  <view class="sheet">
+    <view class="between"><view class="title">输入</view><view bindtap="clear" class="action">清空</view></view>
+    <textarea maxlength="12000" value="{{value}}" bindinput="input" placeholder="{{json?'粘贴 JSON 文本':'输入需要转换的文本'}}" style="width:100%;height:310rpx;margin-top:20rpx;line-height:1.6;"/>
+    <view class="between"><button class="primary flex" data-mode="first" bindtap="run">{{json?'格式化':'编码'}}</button><view style="width:20rpx"></view><button class="secondary flex" data-mode="second" bindtap="run">{{json?'压缩':'解码'}}</button></view>
+  </view>
+  <view class="notice" wx:if="{{message}}">{{message}}</view>
+  <view class="sheet" wx:if="{{result}}">
+    <view class="between section"><view class="title">结果</view><view bindtap="copy" class="action">复制</view></view>
+    <text user-select style="white-space:pre-wrap;word-break:break-all;font-family:monospace">{{result}}</text>
+  </view>
+  <view class="muted center">仅在本机处理输入内容</view>
+</view>

@@ -1,0 +1,148 @@
+// Run from project root with Node.js 20+. No credentials or third-party packages.
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const path=require('node:path')
+const root=path.resolve(__dirname,'miniprogram')
+const api=require('./miniprogram/lib/api')
+const lib=require('./miniprogram/lib/library')
+const conf=require('./miniprogram/app.json')
+const storage=new Map()
+let requests=[]
+let page
+global.wx={
+  request:o=>requests.push(o),getStorageSync:k=>storage.get(k),
+  setStorageSync:(k,v)=>storage.set(k,v),showToast(){},hideKeyboard(){},pageScrollTo(){},
+  setNavigationBarTitle(){},stopPullDownRefresh(){},getWindowInfo:()=>({statusBarHeight:44}),
+  getMenuButtonBoundingClientRect:()=>({height:32,top:50})
+}
+global.Page=p=>{page=p;p.setData=d=>Object.assign(p.data,d)}
+const tick=()=>new Promise(r=>setImmediate(r))
+function fixture(name) {
+  const file=path.join(root,'pages',name,'index.js')
+  delete require.cache[file]
+  require(file)
+  return page
+}
+const evt=(dataset={})=>({currentTarget:{dataset},detail:{}})
+const response=(id,over=false)=>({statusCode:200,data:{errorCode:0,data:{over,datas:[{id,title:'<em>Kotlin</em> &amp; Java',link:'https://example.org/'+id,author:null,shareUser:'demo'}]}}})
+async function run(){
+  for(const file of conf.pages){
+    const p=fixture(file.split('/')[1])
+    const xml=fs.readFileSync(path.join(root,file+'.wxml'),'utf8')
+    JSON.parse(fs.readFileSync(path.join(root,file+'.json'),'utf8'))
+    for(const [,name] of xml.matchAll(/(?:bind|catch)\w+="(\w+)"/g))assert.equal(typeof p[name],'function',file+' '+name)
+  }
+  for(const tab of conf.tabBar.list)for(const key of ['iconPath','selectedIconPath'])assert.ok(fs.statSync(path.join(root,tab[key])).size<40000)
+  const home=fixture('home')
+  home.onLoad()
+  await tick()
+  assert.equal(home.data.rows.length,6)
+  home.onReachBottom()
+  await tick()
+  assert.equal(home.data.rows.length,12)
+  home.saveItem(evt({index:0}))
+  assert.equal(lib.read('saved').length,1)
+  const saved=fixture('feed')
+  saved.onLoad({type:'saved'});saved.onShow()
+  assert.equal(saved.data.rows[0].saved,true)
+  saved.saveItem(evt({index:0}))
+  assert.equal(saved.data.rows.length,0)
+  home.choose(evt({key:'home'}))
+  home.choose(evt({key:'weekly'}))
+  const [first,second]=requests.splice(0)
+  assert.match(first.url,/article\/list\/0/)
+  assert.equal(second.method,'POST')
+  second.success(response(30));await tick()
+  first.success(response(29));await tick()
+  assert.equal(home.data.rows[0].id,30)
+  assert.equal(home.data.rows[0].title,'Kotlin & Java')
+  home.onReachBottom();home.onReachBottom()
+  assert.equal(requests.length,1)
+  const failed=requests.shift()
+  failed.fail();await tick()
+  assert.ok(home.data.error)
+  assert.equal(home.data.rows.length,1)
+  home.retry()
+  const retry=requests.shift()
+  assert.equal(retry.url,failed.url)
+  retry.success(response(31,true));await tick()
+  assert.equal(home.data.rows.length,2)
+  assert.equal(home.data.more,false)
+  const search=fixture('search')
+  search.setData({value:'Compose & Flutter'})
+  search.submit(evt())
+  const form=requests.shift()
+  assert.equal(form.data,'k=Compose%20%26%20Flutter')
+  form.fail();await tick()
+  assert.equal(search.data.offline,true)
+  const discover=fixture('discover')
+  discover.onLoad();requests.shift().fail();await tick()
+  discover.onFilter({detail:{value:'Android Studio'}})
+  assert.ok(discover.data.groupList.length)
+  const routes=fixture('feed')
+  routes.onLoad({type:'routes'})
+  requests.splice(0).forEach(o=>o.fail());await tick()
+  assert.ok(routes.data.groupList.length)
+  const projects=fixture('projects')
+  projects.onLoad()
+  const [oldProject,topics]=requests.splice(0)
+  topics.fail();await tick()
+  projects.select(evt({cid:294}))
+  const byCategory=requests.shift()
+  assert.match(byCategory.url,/project\/list\/1\/json\?page_size=20&cid=294/)
+  byCategory.success(response(42,true));await tick()
+  oldProject.success(response(43));await tick()
+  assert.equal(projects.data.rows[0].id,42)
+  let copied=''
+  global.getApp=()=>({globalData:{webHosts:[]}})
+  wx.setClipboardData=({data})=>{copied=data}
+  const detail=fixture('detail')
+  const pick=api.seed.picks.items[0]
+  detail.getOpenerEventChannel=()=>({on:(name,fn)=>fn(pick)})
+  detail.onLoad()
+  assert.equal(detail.data.canOpen,false)
+  assert.ok(detail.data.guide)
+  detail.read()
+  assert.equal(copied,pick.url)
+  assert.equal(lib.read('history')[0].url,pick.url)
+  const mine=fixture('mine')
+  mine.onShow()
+  assert.equal(mine.data.historyCount,1)
+  const web=fixture('web')
+  global.getApp=()=>({globalData:{webHosts:['example.org']}})
+  web.onLoad({url:encodeURIComponent('https://example.org.test/page')})
+  assert.ok(!web.data || !web.data.url)
+  web.data={}
+  web.onLoad({url:encodeURIComponent('https://example.org/page')})
+  assert.equal(web.data.url,'https://example.org/page')
+  const tool=fixture('tool')
+  tool.onLoad({type:'json'})
+  tool.input({detail:{value:'{"a":1}'}})
+  tool.run(evt({mode:'first'}))
+  assert.equal(tool.data.result,'{\n  "a": 1\n}')
+  tool.onLoad({type:'url'})
+  tool.input({detail:{value:'测试 & 123'}})
+  tool.run(evt({mode:'first'}))
+  assert.equal(tool.data.result,encodeURIComponent('测试 & 123'))
+  tool.input({detail:{value:tool.data.result}})
+  tool.run(evt({mode:'second'}))
+  assert.equal(tool.data.result,'测试 & 123')
+  assert.equal(api.link('javascript:alert(1)'),'')
+  assert.throws(()=>api.endpoint('chapter',0,'123?other=1'))
+  assert.match(api.endpoint('project',0,294).url,/project\/list\/1\/json\?page_size=20&cid=294/)
+  assert.match(api.endpoint('qa',0,'').url,/wenda\/list\/1/)
+  console.log('OK: routes, tab icons, paging, stale responses, retry, local bookmarks, search, offline directory, category changes, article details, history, web hosts and tools')
+  if(!process.argv.includes('--live'))return
+  wx.request=async o=>{
+    try {
+      const r=await fetch(o.url,{method:o.method,headers:o.header,body:o.data,signal:AbortSignal.timeout(12000)})
+      o.success({statusCode:r.status,data:await r.json()})
+    }catch{ o.fail() }
+  }
+  for(const [name,q] of [['home'],['search','Compose'],['weekly'],['tree'],['routes'],['nav'],['topics'],['projects'],['project','294'],['chapter','60'],['hot'],['square'],['qa'],['tools']]){
+    const data=await api.live(name,0,q)
+    console.log(name,data.items.length)
+    assert.ok(data.items.length>0)
+  }
+}
+run().catch(err=>{console.error(err);process.exitCode=1})

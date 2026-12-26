@@ -1,0 +1,33 @@
+<import src="../../templates/feed.wxml"/>
+<view class="space" style="padding-top:{{top}}px">
+  <image class="launch" src="/assets/launch.jpg" mode="scaleToFill"/>
+  <view class="bar row" style="height:{{bar}}px">
+    <view class="bot"><view class="ant one"></view><view class="ant two"></view><view class="eye"></view><view class="eye"></view></view>
+    <view>Wan<text>Android</text></view>
+  </view>
+  <view class="hero">
+    <view class="kicker row"><view class="dash"></view>DEV EXPLORER</view>
+    <view class="slogan">探索 <text>Android</text></view>
+    <view class="slogan">开发宇宙</view>
+  </view>
+  <view class="search row" bindtap="search" hover-class="pressed" aria-role="button">
+    <image class="ico" src="/assets/search.png"/>
+    <text class="flex">搜索文章、项目、技术关键词</text>
+    <view class="search-btn">搜索</view>
+  </view>
+</view>
+<view class="body">
+  <view class="shortcuts between">
+    <view wx:for="{{entries}}" wx:key="key" bindtap="enter" data-key="{{item.key}}" class="shortcut" hover-class="pressed">
+      <image src="/assets/{{item.key}}.png" mode="aspectFit"/>
+      <view>{{item.name}}</view>
+    </view>
+  </view>
+  <view class="switch">
+    <view class="row">
+      <view wx:for="{{tabs}}" wx:key="key" class="tab {{mode===item.key?'active':''}}" bindtap="choose" data-key="{{item.key}}">{{item.name}}</view>
+    </view>
+    <template is="layout" data="{{grid}}"/>
+  </view>
+  <template is="feed" data="{{rows,grid,busy,error,offline,more}}"/>
+</view>

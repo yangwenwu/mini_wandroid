@@ -1,0 +1,10 @@
+<import src="../../templates/feed.wxml"/>
+<view class="wrap">
+  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="categories">
+    <view class="pill {{!cid?'active':''}}" data-cid="0" bindtap="select">最新项目</view>
+    <view wx:for="{{topics}}" wx:key="id" class="pill {{cid===item.id?'active':''}}" data-cid="{{item.id}}" bindtap="select">{{item.name}}</view>
+  </scroll-view>
+  <view class="between"><view class="title">{{title}}</view><template is="layout" data="{{grid}}"/></view>
+  <view style="height:10rpx"></view>
+  <template is="feed" data="{{rows,grid,busy,error,offline,more}}"/>
+</view>

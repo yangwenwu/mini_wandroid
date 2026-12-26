@@ -1,0 +1,28 @@
+<view class="wrap" wx:if="{{entry}}">
+  <view class="sheet detail">
+    <image class="banner" mode="aspectFill" src="/assets/{{entry.image}}.jpg"/>
+    <view class="inner">
+      <view class="between">
+        <view class="label {{entry.image}}">{{entry.category || entry.tag}}</view>
+        <view class="row action" bindtap="save" hover-class="pressed">
+          <image class="ico" style="margin-right:8rpx" src="/assets/saved{{entry.saved?'-on':''}}.png"/>{{entry.saved?'已收藏':'收藏'}}
+        </view>
+      </view>
+      <view class="detail-title" user-select>{{entry.title}}</view>
+      <view class="row muted"><text class="truncate flex">{{entry.by}}</text><text>{{entry.date}}</text></view>
+      <block wx:if="{{guide || entry.desc}}">
+        <view class="rule"></view>
+        <view class="section-title">{{guide?'阅读导引':'内容简介'}}</view>
+        <view class="copy" user-select>{{guide || entry.desc}}</view>
+      </block>
+      <view class="rule"></view>
+      <view class="section-title">原文 · {{host}}</view>
+      <view class="url" user-select>{{entry.url}}</view>
+      <view class="muted" wx:if="{{!canOpen}}">复制链接后，可在浏览器中打开原文。</view>
+      <button class="primary" bindtap="read" hover-class="pressed">{{canOpen?'阅读原文':'复制原文链接'}}</button>
+      <button wx:if="{{canOpen}}" class="secondary" bindtap="copy">复制原文链接</button>
+      <button wx:if="{{entry.source}}" class="secondary" bindtap="source">复制项目源码链接</button>
+    </view>
+  </view>
+</view>
+<view wx:else class="empty">请从文章列表进入<view class="small-btn" bindtap="home">返回首页</view></view>

@@ -1,0 +1,17 @@
+<import src="../../templates/directory.wxml"/>
+<import src="../../templates/feed.wxml"/>
+<view class="wrap">
+  <view wx:if="{{type==='tools'}}" class="sheet">
+    <view class="title">本机工具</view>
+    <view class="chips"><view class="pill active" data-key="json" bindtap="tool">JSON 格式化</view><view class="pill active" data-key="url" bindtap="tool">URL 编解码</view></view>
+  </view>
+  <block wx:if="{{dir}}"><template is="directory" data="{{filter,groupList,dirBusy,dirOffline,dirError}}"/></block>
+  <block wx:else>
+    <view class="between" style="margin-bottom:12rpx">
+      <view wx:if="{{local}}" class="muted">{{rows.length}} 篇 · 保存在本机</view>
+      <view wx:else class="title flex truncate">{{title}}</view>
+      <view class="row"><text class="action" bindtap="clear" wx:if="{{type==='history' && rows.length}}">清空</text><template is="layout" data="{{grid}}"/></view>
+    </view>
+    <template is="feed" data="{{rows,grid,busy,error,offline,more,emptyText}}"/>
+  </block>
+</view>

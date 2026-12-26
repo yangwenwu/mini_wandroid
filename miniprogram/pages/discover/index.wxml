@@ -1,0 +1,7 @@
+<import src="../../templates/directory.wxml"/>
+<view class="wrap">
+  <view class="switch" style="margin-top:0">
+    <view class="row"><view wx:for="{{tabs}}" wx:key="key" class="tab {{kind===item.key?'active':''}}" data-key="{{item.key}}" bindtap="choose">{{item.name}}</view></view>
+  </view>
+  <template is="directory" data="{{filter,groupList,dirBusy,dirOffline,dirError}}"/>
+</view>

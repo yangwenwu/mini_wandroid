@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/discover/index",
+    "pages/projects/index",
+    "pages/mine/index",
+    "pages/feed/index",
+    "pages/search/index",
+    "pages/detail/index",
+    "pages/web/index",
+    "pages/tool/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#f6f7fc",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "玩 Android",
+    "backgroundColor": "#f6f7fc",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "tabBar": {
+    "color": "#81899b",
+    "selectedColor": "#6152ec",
+    "borderStyle": "white",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/home.png",
+        "selectedIconPath": "assets/home-on.png"
+      },
+      {
+        "pagePath": "pages/discover/index",
+        "text": "发现",
+        "iconPath": "assets/discover.png",
+        "selectedIconPath": "assets/discover-on.png"
+      },
+      {
+        "pagePath": "pages/projects/index",
+        "text": "项目",
+        "iconPath": "assets/projects.png",
+        "selectedIconPath": "assets/projects-on.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "assets/mine.png",
+        "selectedIconPath": "assets/mine-on.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

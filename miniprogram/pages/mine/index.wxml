@@ -1,0 +1,23 @@
+<view class="wrap">
+  <view class="profile">
+    <image class="sky" src="/assets/launch.jpg" mode="aspectFill"/>
+    <view class="inside">
+      <view class="name">我的阅读空间</view>
+      <view class="row">
+        <view data-key="saved" bindtap="enter"><view class="count">{{savedCount}}</view>收藏文章</view>
+        <view data-key="history" bindtap="enter"><view class="count">{{historyCount}}</view>最近浏览</view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{recent}}" class="sheet" bindtap="recent">
+    <view class="action">上次浏览</view><view class="heading clamp" style="margin-top:12rpx">{{recent.title}}</view>
+  </view>
+  <view class="sheet" style="padding-top:6rpx;padding-bottom:6rpx">
+    <view class="link-row" wx:for="{{options}}" wx:key="key" data-key="{{item.key}}" bindtap="enter" hover-class="pressed">
+      <image src="/assets/{{item.icon}}-on.png" class="ico"/>
+      <view class="flex">{{item.name}}</view><image class="tiny" src="/assets/next.png"/>
+    </view>
+    <view class="link-row" bindtap="about"><image src="/assets/spark-on.png" class="ico"/><view class="flex">关于玩 Android</view><image class="tiny" src="/assets/next.png"/></view>
+  </view>
+  <view class="muted center">收藏与历史保存在本机</view>
+</view>

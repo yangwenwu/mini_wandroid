@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>玩 Android · 首页静态排版预览</title><style>body{margin:0;background:#e8eaf4;display:flex;align-items:center;justify-content:center;min-height:100vh}page{display:block;position:relative;width:min(100vw,390px);height:min(100dvh,844px);overflow-y:auto;scrollbar-width:none;box-shadow:0 18px 60px #30305020}view{display:block}img{object-fit:cover}text{display:inline}page{background:#f6f7fc;color:#191e35;font-size:calc(28 * min(.133333vw, .52px));font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55;--primary:#5d50ea;--muted:#81899f}
+view,text,img,button,input,scroll-view{box-sizing:border-box}
+img{display:block;flex-shrink:0}
+button{margin:0;padding:0;font-size:inherit;font-weight:inherit;border:0;border-radius:0;background:none;line-height:inherit;color:inherit}
+button::after{border:none}
+.row,.between,.center{display:flex;align-items:center}
+.between{justify-content:space-between}
+.center{justify-content:center}
+.flex{flex:1;min-width:0}
+.ico{width:calc(38 * min(.133333vw, .52px));height:calc(38 * min(.133333vw, .52px))}
+.tiny{width:calc(30 * min(.133333vw, .52px));height:calc(30 * min(.133333vw, .52px))}
+.pressed{opacity:.66;transform:scale(.985)}
+.wrap{padding:calc(24 * min(.133333vw, .52px)) calc(30 * min(.133333vw, .52px)) calc(48 * min(.133333vw, .52px))}
+.sheet{background:white;border-radius:calc(32 * min(.133333vw, .52px));box-shadow:0 calc(8 * min(.133333vw, .52px)) calc(36 * min(.133333vw, .52px)) rgba(37,40,96,.04);padding:calc(30 * min(.133333vw, .52px));margin-bottom:calc(24 * min(.133333vw, .52px))}
+.title{font-size:calc(34 * min(.133333vw, .52px));font-weight:700;line-height:1.45}
+.section{margin:calc(24 * min(.133333vw, .52px)) 0}
+.muted{font-size:calc(25 * min(.133333vw, .52px));color:#737e98}
+.action{color:#594ee0;font-size:calc(26 * min(.133333vw, .52px));font-weight:500}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:break-word}
+.switch{display:flex;align-items:center;margin:calc(14 * min(.133333vw, .52px)) 0 calc(16 * min(.133333vw, .52px));justify-content:space-between}
+.tab{position:relative;color:#737b93;line-height:calc(56 * min(.133333vw, .52px));height:calc(78 * min(.133333vw, .52px));font-size:calc(29 * min(.133333vw, .52px));font-weight:500;padding:calc(6 * min(.133333vw, .52px)) 0;margin-right:calc(37 * min(.133333vw, .52px));white-space:nowrap}
+.tab:last-child{margin-right:0}
+.tab.active{color:#181b32;font-size:calc(34 * min(.133333vw, .52px));font-weight:750}
+.tab.active:after{content:"";position:absolute;bottom:calc(4 * min(.133333vw, .52px));left:50%;margin-left:calc(-19 * min(.133333vw, .52px));border-radius:calc(5 * min(.133333vw, .52px));height:calc(7 * min(.133333vw, .52px));width:calc(38 * min(.133333vw, .52px));background:#6656f5}
+.layout{padding:calc(18 * min(.133333vw, .52px)) calc(6 * min(.133333vw, .52px)) calc(18 * min(.133333vw, .52px)) calc(18 * min(.133333vw, .52px))}
+.layout .ico{width:calc(35 * min(.133333vw, .52px));height:calc(35 * min(.133333vw, .52px))}
+.notice{margin:calc(12 * min(.133333vw, .52px)) 0 calc(20 * min(.133333vw, .52px));font-size:calc(24 * min(.133333vw, .52px));text-align:center;color:#6959b0;background:#ebe9fc;border-radius:calc(18 * min(.133333vw, .52px));padding:calc(15 * min(.133333vw, .52px))}
+.article{display:flex;position:relative;align-items:center;background:#fff;padding:calc(24 * min(.133333vw, .52px));border-radius:calc(28 * min(.133333vw, .52px));margin-bottom:calc(21 * min(.133333vw, .52px));box-shadow:0 calc(7 * min(.133333vw, .52px)) calc(24 * min(.133333vw, .52px)) rgba(37,40,96,.035)}
+.cover{width:calc(190 * min(.133333vw, .52px));height:calc(164 * min(.133333vw, .52px));border-radius:calc(20 * min(.133333vw, .52px));background:#e8eaf5}
+.caption{margin-left:calc(23 * min(.133333vw, .52px));flex:1;min-width:0}
+.heading{font-size:calc(30 * min(.133333vw, .52px));font-weight:650;line-height:1.47;letter-spacing:calc(.15 * min(.133333vw, .52px));word-break:break-all}
+.meta{color:#7b8499;font-size:calc(23 * min(.133333vw, .52px));line-height:1.4;margin:calc(13 * min(.133333vw, .52px)) 0 calc(15 * min(.133333vw, .52px))}
+.author{max-width:50%}
+.dot{padding:0 calc(10 * min(.133333vw, .52px))}
+.tags{min-height:calc(38 * min(.133333vw, .52px));padding-right:calc(56 * min(.133333vw, .52px))}
+.label,.subtag{display:inline-block;font-size:calc(21 * min(.133333vw, .52px));padding:calc(4 * min(.133333vw, .52px)) calc(13 * min(.133333vw, .52px));line-height:1.45;border-radius:calc(9 * min(.133333vw, .52px));flex-shrink:0;background:#edf1ff;color:#4c5bc5;font-weight:550}
+.subtag{background:#f2f4f9;color:#758099;font-weight:400;margin-left:calc(10 * min(.133333vw, .52px));flex-shrink:1}
+.kotlin{color:#7b46d0;background:#f1e9ff}.flutter{color:#176abc;background:#e6f4ff}.android{color:#158755;background:#e2f8eb}.compose{color:#2869cd;background:#e7f2ff}.arch{color:#b36310;background:#fff1dd}.ai{color:#624bdb;background:#ebe7ff}
+.save{position:absolute;right:calc(4 * min(.133333vw, .52px));bottom:0;width:calc(80 * min(.133333vw, .52px));height:calc(80 * min(.133333vw, .52px));display:flex;align-items:center;justify-content:center}
+.save .ico{width:calc(36 * min(.133333vw, .52px));height:calc(36 * min(.133333vw, .52px))}
+.grid{display:flex;align-items:stretch;justify-content:space-between;flex-wrap:wrap}
+.grid .article{width:48.5%;flex-direction:column;padding:0 0 calc(22 * min(.133333vw, .52px));align-items:stretch;overflow:hidden}
+.grid .cover{width:100%;height:calc(200 * min(.133333vw, .52px));border-radius:0}
+.grid .caption{margin:calc(19 * min(.133333vw, .52px)) calc(20 * min(.133333vw, .52px)) 0;display:flex;flex-direction:column}
+.grid .heading{font-size:calc(28 * min(.133333vw, .52px))}
+.grid .meta{font-size:calc(21 * min(.133333vw, .52px))}
+.grid .tags{margin-top:auto}
+.grid .save{top:calc(13 * min(.133333vw, .52px));right:calc(13 * min(.133333vw, .52px));background:rgba(255,255,255,.94);width:calc(56 * min(.133333vw, .52px));height:calc(56 * min(.133333vw, .52px));border-radius:50%}
+.grid .save .ico{width:calc(31 * min(.133333vw, .52px));height:calc(31 * min(.133333vw, .52px))}
+.end,.empty{display:flex;align-items:center;justify-content:center;color:#7a8298;font-size:calc(25 * min(.133333vw, .52px));padding:calc(20 * min(.133333vw, .52px)) 0 calc(32 * min(.133333vw, .52px));text-align:center}
+.end.action{color:#594ee0}
+.empty{flex-direction:column;padding:calc(90 * min(.133333vw, .52px)) calc(25 * min(.133333vw, .52px))}
+.empty img{height:calc(65 * min(.133333vw, .52px));width:calc(65 * min(.133333vw, .52px));margin-bottom:calc(22 * min(.133333vw, .52px))}
+.spin{border:calc(4 * min(.133333vw, .52px)) solid #d9d9f2;border-top-color:#6559ea;border-radius:50%;width:calc(30 * min(.133333vw, .52px));height:calc(30 * min(.133333vw, .52px));margin-right:calc(16 * min(.133333vw, .52px));animation:turn .75s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.small-btn,.pill{background:#eeedff;color:#594cde;font-weight:550;border-radius:calc(100 * min(.133333vw, .52px));padding:calc(14 * min(.133333vw, .52px)) calc(32 * min(.133333vw, .52px));margin-top:calc(22 * min(.133333vw, .52px))}
+.pill{font-weight:450;font-size:calc(26 * min(.133333vw, .52px));color:#434a65;background:#f3f4fa;padding:calc(14 * min(.133333vw, .52px)) calc(23 * min(.133333vw, .52px));margin:0 calc(16 * min(.133333vw, .52px)) calc(16 * min(.133333vw, .52px)) 0;max-width:100%;word-break:break-all}
+.pill.active{background:#6354ed;color:white}
+.chips{display:flex;flex-wrap:wrap;margin:calc(24 * min(.133333vw, .52px)) calc(-16 * min(.133333vw, .52px)) calc(-14 * min(.133333vw, .52px)) 0}
+.field{height:calc(88 * min(.133333vw, .52px));border-radius:calc(28 * min(.133333vw, .52px));background:white;display:flex;align-items:center;padding:0 calc(25 * min(.133333vw, .52px))}
+.field input{flex:1;min-width:0;margin:0 calc(18 * min(.133333vw, .52px));line-height:calc(44 * min(.133333vw, .52px));height:calc(64 * min(.133333vw, .52px));font-size:calc(28 * min(.133333vw, .52px))}
+.field .ico{width:calc(36 * min(.133333vw, .52px));height:calc(36 * min(.133333vw, .52px))}
+.link-row{display:flex;align-items:center;padding:calc(27 * min(.133333vw, .52px)) 0;border-bottom:calc(1 * min(.133333vw, .52px)) solid #eef0f6}
+.link-row:last-child{border:0}
+.link-row .ico{margin-right:calc(21 * min(.133333vw, .52px))}
+.primary,.secondary{background:#6253ed;color:white;border-radius:calc(24 * min(.133333vw, .52px));padding:calc(24 * min(.133333vw, .52px));text-align:center;font-weight:600;font-size:calc(29 * min(.133333vw, .52px))}
+.secondary{background:#eeecff;color:#5747dc}
+
+
+page{background:#f6f7fc}
+.space{position:relative;background:#02083b;color:white;overflow:hidden;padding-bottom:calc(74 * min(.133333vw, .52px))}
+.launch{width:calc(750 * min(.133333vw, .52px));height:calc(500 * min(.133333vw, .52px));position:absolute;bottom:calc(10 * min(.133333vw, .52px));left:0}
+.space:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:calc(80 * min(.133333vw, .52px));background:linear-gradient(0deg,#3e32bc,rgba(62,50,188,0));pointer-events:none}
+.bar,.hero,.search{position:relative;z-index:1}
+.bar{padding-left:calc(37 * min(.133333vw, .52px));font-weight:750;letter-spacing:calc(-1 * min(.133333vw, .52px));font-size:calc(34 * min(.133333vw, .52px))}
+.bar text,.slogan text{color:#bcff61}
+.bot{width:calc(48 * min(.133333vw, .52px));height:calc(24 * min(.133333vw, .52px));background:#bdff64;border-radius:calc(50 * min(.133333vw, .52px)) calc(50 * min(.133333vw, .52px)) calc(6 * min(.133333vw, .52px)) calc(6 * min(.133333vw, .52px));display:flex;align-items:center;justify-content:space-around;position:relative;margin:calc(3 * min(.133333vw, .52px)) calc(12 * min(.133333vw, .52px)) 0 0;padding:calc(6 * min(.133333vw, .52px)) calc(4 * min(.133333vw, .52px)) 0}
+.ant{height:calc(14 * min(.133333vw, .52px));width:calc(3 * min(.133333vw, .52px));border-radius:calc(5 * min(.133333vw, .52px));background:#bdff64;position:absolute;top:calc(-8 * min(.133333vw, .52px))}
+.one{left:calc(8 * min(.133333vw, .52px));transform:rotate(-32deg)}.two{right:calc(8 * min(.133333vw, .52px));transform:rotate(32deg)}
+.eye{background:#070e3a;width:calc(5 * min(.133333vw, .52px));height:calc(5 * min(.133333vw, .52px));border-radius:50%}
+.hero{height:calc(300 * min(.133333vw, .52px));padding:calc(48 * min(.133333vw, .52px)) 0 0 calc(39 * min(.133333vw, .52px))}
+.kicker{font-size:calc(19 * min(.133333vw, .52px));font-weight:650;letter-spacing:calc(4 * min(.133333vw, .52px));color:#b8bbff;line-height:1.3;margin-bottom:calc(17 * min(.133333vw, .52px))}
+.dash{background:#bdff65;width:calc(32 * min(.133333vw, .52px));height:calc(4 * min(.133333vw, .52px));border-radius:calc(3 * min(.133333vw, .52px));margin-right:calc(12 * min(.133333vw, .52px))}
+.slogan{font-size:calc(55 * min(.133333vw, .52px));line-height:1.23;font-weight:800;letter-spacing:calc(-1 * min(.133333vw, .52px))}
+.slogan text{letter-spacing:calc(-2 * min(.133333vw, .52px))}
+.search{background:#fff;margin:0 calc(32 * min(.133333vw, .52px));padding:calc(10 * min(.133333vw, .52px)) calc(12 * min(.133333vw, .52px)) calc(10 * min(.133333vw, .52px)) calc(26 * min(.133333vw, .52px));border-radius:calc(46 * min(.133333vw, .52px));color:#858ca1;height:calc(90 * min(.133333vw, .52px));box-shadow:0 calc(12 * min(.133333vw, .52px)) calc(35 * min(.133333vw, .52px)) rgba(13,6,82,.13)}
+.search text{margin-left:calc(16 * min(.133333vw, .52px));font-size:calc(26 * min(.133333vw, .52px))}
+.search-btn{background:#6252ef;color:#fff;padding:0 calc(35 * min(.133333vw, .52px));line-height:calc(68 * min(.133333vw, .52px));border-radius:calc(38 * min(.133333vw, .52px));font-weight:600;font-size:calc(27 * min(.133333vw, .52px))}
+.body{position:relative;padding:0 calc(28 * min(.133333vw, .52px)) calc(32 * min(.133333vw, .52px));z-index:2;margin-top:calc(-43 * min(.133333vw, .52px))}
+.shortcuts{background:white;border-radius:calc(34 * min(.133333vw, .52px));box-shadow:0 calc(10 * min(.133333vw, .52px)) calc(38 * min(.133333vw, .52px)) rgba(26,22,86,.05);padding:calc(23 * min(.133333vw, .52px)) calc(10 * min(.133333vw, .52px)) calc(25 * min(.133333vw, .52px))}
+.shortcut{width:25%;font-size:calc(25 * min(.133333vw, .52px));text-align:center;font-weight:550;color:#30354b}
+.shortcut img{width:calc(87 * min(.133333vw, .52px));height:calc(87 * min(.133333vw, .52px));margin:0 auto calc(10 * min(.133333vw, .52px))}
+.switch{margin-top:calc(23 * min(.133333vw, .52px))}
+
+ .launch{object-fit:fill}.frame{position:relative;overflow:hidden;border-radius:28px}.bar-preview{z-index:10;position:absolute;bottom:0;left:0;right:0;height:69px;display:flex;justify-content:space-around;color:#81899b;background:white;font:12px sans-serif;text-align:center;border-top:1px solid #dddfea;padding-top:9px}.bar-preview img{width:25px;height:25px;margin:0 auto 4px}.bar-preview div:first-child{color:#6152ec}.body{padding-bottom:90px}.system{z-index:10;position:absolute;background:linear-gradient(#030935,transparent);top:0;left:0;right:0;color:white;font:600 14px Arial;display:flex;justify-content:space-between;padding:13px 25px;pointer-events:none}.capsule{z-index:10;position:absolute;right:9px;top:50px;width:82px;height:30px;border-radius:20px;color:white;border:1px solid #ffffff44;text-align:center;font:600 17px/29px Arial;background:#03072466;pointer-events:none}@media(max-width:450px){.frame{border-radius:0}}</style><div class="frame"><page ><view class="space" style="padding-top:44px"><img class="launch" src="miniprogram/assets/launch.jpg"><view class="bar row" style="height:44px"><view class="bot"><view class="ant one"></view><view class="ant two"></view><view class="eye"></view><view class="eye"></view></view><view >Wan<text >Android</text></view></view><view class="hero"><view class="kicker row"><view class="dash"></view>DEV EXPLORER</view><view class="slogan">探索 <text >Android</text></view><view class="slogan">开发宇宙</view></view><view class="search row"><img class="ico" src="miniprogram/assets/search.png"><text class="flex">搜索文章、项目、技术关键词</text><view class="search-btn">搜索</view></view></view><view class="body"><view class="shortcuts between"><view class="shortcut"><img src="miniprogram/assets/routes.png"><view >学习路线</view></view><view class="shortcut"><img src="miniprogram/assets/square.png"><view >广场</view></view><view class="shortcut"><img src="miniprogram/assets/qa.png"><view >每日一问</view></view><view class="shortcut"><img src="miniprogram/assets/tools.png"><view >工具箱</view></view></view><view class="switch"><view class="row"><view class="tab active">精选</view><view class="tab ">最新</view><view class="tab ">周刊</view></view><view class="layout"><img class="ico" src="miniprogram/assets/grid.png"></view></view><view class="stack"><view class="article"><img class="cover" src="miniprogram/assets/compose.jpg"><view class="caption"><view class="heading clamp">写过 4000 行 ViewModel 后，我开始这样拆 Compose 页面</view><view class="meta row"><text class="author truncate">panoogunker</text><text class="dot">·</text><text >2026.09.14</text></view><view class="tags row"><text class="label compose">Compose</text></view></view><view class="save"><img class="ico" src="miniprogram/assets/saved.png"></view></view><view class="article"><img class="cover" src="miniprogram/assets/kotlin.jpg"><view class="caption"><view class="heading clamp">Kotlin 2.5 Value Class 终于能放多个属性了</view><view class="meta row"><text class="author truncate">panoogunker</text><text class="dot">·</text><text >2026.11.03</text></view><view class="tags row"><text class="label kotlin">Kotlin</text></view></view><view class="save"><img class="ico" src="miniprogram/assets/saved.png"></view></view><view class="article"><img class="cover" src="miniprogram/assets/android.jpg"><view class="caption"><view class="heading clamp">Android 性能优化：提升应用启动速度（GC抑制）</view><view class="meta row"><text class="author truncate">趣阅编程</text><text class="dot">·</text><text >2025.10.23</text></view><view class="tags row"><text class="label android">性能优化</text><text class="subtag truncate">广场</text></view></view><view class="save"><img class="ico" src="miniprogram/assets/saved.png"></view></view><view class="article"><img class="cover" src="miniprogram/assets/flutter.jpg"><view class="caption"><view class="heading clamp">基于 FFmpeg 8 打造新一代 Flutter 播放器插件 lw_player</view><view class="meta row"><text class="author truncate">gblw01</text><text class="dot">·</text><text >2026.12.19</text></view><view class="tags row"><text class="label flutter">Flutter</text><text class="subtag truncate">广场</text></view></view><view class="save"><img class="ico" src="miniprogram/assets/saved.png"></view></view><view class="article"><img class="cover" src="miniprogram/assets/arch.jpg"><view class="caption"><view class="heading clamp">现代 Android 架构指南：不要再主动设计 Callback 接口</view><view class="meta row"><text class="author truncate">化骨龙</text><text class="dot">·</text><text >2026.10.29</text></view><view class="tags row"><text class="label arch">架构</text></view></view><view class="save"><img class="ico" src="miniprogram/assets/saved.png"></view></view><view class="article"><img class="cover" src="miniprogram/assets/ai.jpg"><view class="caption"><view class="heading clamp">On-Device AI: Run LLMs Anywhere</view><view class="meta row"><text class="author truncate">阿明的小蝴蝶</text><text class="dot">·</text><text >2026.11.11</text></view><view class="tags row"><text class="label ai">AI</text><text class="subtag truncate">广场</text></view></view><view class="save"><img class="ico" src="miniprogram/assets/saved.png"></view></view></view><view class="end action">加载更多</view></view></page><div class="system"><span>9:41</span><span>▴▴▴　▰</span></div><div class="capsule">•••　◎</div><div class="bar-preview"><div><img src="miniprogram/assets/home-on.png">首页</div><div><img src="miniprogram/assets/discover.png">发现</div><div><img src="miniprogram/assets/projects.png">项目</div><div><img src="miniprogram/assets/mine.png">我的</div></div></div></html>

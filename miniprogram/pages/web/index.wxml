@@ -1,0 +1,2 @@
+<web-view wx:if="{{url && !failed}}" src="{{url}}" binderror="failed"/>
+<view wx:else class="empty">无法在小程序内显示此链接<view class="small-btn" bindtap="back">返回</view></view>

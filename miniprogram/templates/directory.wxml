@@ -1,0 +1,14 @@
+<template name="directory">
+  <view class="field"><image class="ico" src="/assets/search.png"/><input value="{{filter}}" bindinput="onFilter" placeholder="筛选当前目录" confirm-type="search" maxlength="50"/></view>
+  <view wx:if="{{dirOffline}}" class="notice" bindtap="reloadDir">当前为离线目录 · 点击重连</view>
+  <view wx:if="{{dirBusy}}" class="end"><view class="spin"></view>正在加载目录</view>
+  <view wx:elif="{{dirError}}" bindtap="reloadDir" class="empty">加载失败，点击重试</view>
+  <view wx:elif="{{!groupList.length}}" class="empty">没有匹配的内容</view>
+  <view style="height:24rpx"></view>
+  <view wx:for="{{groupList}}" wx:key="name" wx:for-index="group" class="sheet">
+    <view class="title">{{item.name}}</view>
+    <view class="chips">
+      <view class="pill" wx:for="{{item.entries}}" wx:for-item="entry" wx:key="title" data-group="{{group}}" data-index="{{index}}" bindtap="selectEntry" hover-class="pressed">{{entry.title}}</view>
+    </view>
+  </view>
+</template>

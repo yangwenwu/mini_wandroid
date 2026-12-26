@@ -1,0 +1,25 @@
+<import src="../../templates/feed.wxml"/>
+<view class="wrap">
+  <view class="row" style="margin-bottom:32rpx">
+    <view class="field flex">
+      <image class="ico" src="/assets/search.png"/>
+      <input focus placeholder="搜索文章、项目、技术关键词" value="{{value}}" confirm-type="search" bindconfirm="submit" bindinput="input" maxlength="80"/>
+      <image class="tiny" src="/assets/close.png" wx:if="{{value}}" bindtap="clearInput" aria-label="清除搜索"/>
+    </view>
+    <view class="action" bindtap="submit" style="padding:18rpx 0 18rpx 26rpx;font-size:30rpx">搜索</view>
+  </view>
+  <block wx:if="{{!submitted}}">
+    <view class="sheet" wx:if="{{terms.length}}">
+      <view class="between"><view class="title">最近搜索</view><view class="muted" bindtap="clearTerms">清空</view></view>
+      <view class="chips"><view wx:for="{{terms}}" wx:key="*this" class="pill" bindtap="submit" data-term="{{item}}">{{item}}</view></view>
+    </view>
+    <view class="sheet">
+      <view class="title">热门搜索</view>
+      <view class="chips"><view wx:for="{{hot}}" wx:key="*this" class="pill" bindtap="submit" data-term="{{item}}">{{item}}</view></view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="between" style="margin-bottom:18rpx"><view class="title truncate flex">“{{submitted}}” 的搜索结果</view><template is="layout" data="{{grid}}"/></view>
+    <template is="feed" data="{{rows,grid,busy,error,offline,more,emptyText}}"/>
+  </block>
+</view>

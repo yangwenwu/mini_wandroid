@@ -1,0 +1,31 @@
+<template name="feed">
+  <view class="notice" wx:if="{{offline && !error}}" bindtap="retry">当前为离线内容 · 点击重连</view>
+  <view class="{{grid?'grid':'stack'}}">
+    <view class="article" wx:for="{{rows}}" wx:key="url" bindtap="openItem" data-index="{{index}}" hover-class="pressed">
+      <image class="cover" src="/assets/{{item.image}}.jpg" mode="aspectFill" lazy-load="{{index>3}}"/>
+      <view class="caption">
+        <view class="heading clamp">{{item.title}}</view>
+        <view class="meta row">
+          <text class="author truncate">{{item.by}}</text>
+          <text wx:if="{{item.date}}" class="dot">·</text>
+          <text>{{item.date}}</text>
+        </view>
+        <view class="tags row">
+          <text class="label {{item.image}}">{{item.tag}}</text>
+          <text wx:if="{{!grid && item.category && item.category !== '自助' && item.category !== item.tag}}" class="subtag truncate">{{item.category}}</text>
+        </view>
+      </view>
+      <view class="save" role="button" aria-role="button" aria-label="{{item.saved?'取消收藏':'收藏'}}" catchtap="saveItem" data-index="{{index}}" hover-class="pressed">
+        <image class="ico" src="/assets/saved{{item.saved?'-on':''}}.png"/>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{busy}}" class="end"><view class="spin"></view>正在加载</view>
+  <view wx:elif="{{error}}" class="empty"><view>{{error}}</view><view class="small-btn" bindtap="retry">重试</view></view>
+  <view wx:elif="{{!rows.length}}" class="empty"><image src="/assets/book-on.png"/><view>{{emptyText || '暂无相关内容'}}</view></view>
+  <view wx:elif="{{more}}" class="end action" bindtap="onReachBottom">加载更多</view>
+  <view wx:elif="{{!offline}}" class="end">已浏览全部</view>
+</template>
+<template name="layout">
+  <view class="layout" bindtap="layout" aria-role="button" aria-label="切换布局"><image class="ico" src="/assets/{{grid?'list':'grid'}}.png"/></view>
+</template>
